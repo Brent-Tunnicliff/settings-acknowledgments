@@ -1,0 +1,33 @@
+{
+  "originHash" : "b6d0e1dba46e7205ded20b54bf90420845747a0648d7dc62aec0ea62202434e7",
+  "pins" : [
+    {
+      "identity" : "swift-docc-plugin",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-docc-plugin",
+      "state" : {
+        "revision" : "647c708be89f834fa6a6d4945442793a77ddf5b6",
+        "version" : "1.5.0"
+      }
+    },
+    {
+      "identity" : "swift-docc-symbolkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-docc-symbolkit",
+      "state" : {
+        "revision" : "b45d1f2ed151d057b54504d653e0da5552844e34",
+        "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-format-plugin",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Brent-Tunnicliff/swift-format-plugin",
+      "state" : {
+        "revision" : "5178f3c4290d30dbf7b8e0b87857758f1f1c3a4c",
+        "version" : "3.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}
