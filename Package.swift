@@ -7,11 +7,11 @@ import PackageDescription
 // MARK: - Package
 
 let package = Package(
-    name: "REPLACE_ME",
+    name: "settings-acknowledgments",
     products: [
         .library(
-            name: "REPLACE_ME",
-            targets: ["REPLACE_ME"]
+            name: "SettingsAcknowledgments",
+            targets: ["SettingsAcknowledgments"]
         )
     ],
     dependencies: [
@@ -19,10 +19,10 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.0.0"),
     ],
     targets: [
-        .target(name: "REPLACE_ME"),
+        .target(name: "SettingsAcknowledgments"),
         .testTarget(
-            name: "REPLACE_METests",
-            dependencies: ["REPLACE_ME"]
+            name: "SettingsAcknowledgmentsTests",
+            dependencies: ["SettingsAcknowledgments"]
         ),
     ]
 )

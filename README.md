@@ -1,14 +1,12 @@
-# template-lib-apple
+# Settings Acknowledgments
 
-[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FBrent-Tunnicliff%2FREPLACE_ME%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/Brent-Tunnicliff/REPLACE_ME)
-[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FBrent-Tunnicliff%2FREPLACE_ME%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/Brent-Tunnicliff/REPLACE_ME)
-[![Pipeline](https://github.com/Brent-Tunnicliff/REPLACE_ME/actions/workflows/pipeline.yml/badge.svg)](https://github.com/Brent-Tunnicliff/REPLACE_ME/actions/workflows/pipeline.yml)
-[![Documentation](https://github.com/Brent-Tunnicliff/REPLACE_ME/actions/workflows/documentation.yml/badge.svg)](https://github.com/Brent-Tunnicliff/REPLACE_ME/actions/workflows/documentation.yml)
-[![](https://img.shields.io/github/license/Brent-Tunnicliff/REPLACE_ME)](https://github.com/Brent-Tunnicliff/REPLACE_ME/blob/main/LICENSE)
+[![Pipeline](https://github.com/Brent-Tunnicliff/settings-acknowledgments/actions/workflows/pipeline.yml/badge.svg)](https://github.com/Brent-Tunnicliff/settings-acknowledgments/actions/workflows/pipeline.yml)
+[![Documentation](https://github.com/Brent-Tunnicliff/settings-acknowledgments/actions/workflows/documentation.yml/badge.svg)](https://github.com/Brent-Tunnicliff/settings-acknowledgments/actions/workflows/documentation.yml)
+[![](https://img.shields.io/github/license/Brent-Tunnicliff/settings-acknowledgments)](https://github.com/Brent-Tunnicliff/settings-acknowledgments/blob/main/LICENSE)
 
-Template as a base for all my Apple libraries.
+Generates acknowledgments settings for multi-platform Apple projects.
 
-After generating the repository find all cases of `REPLACE_ME` and `REPLACE-ME` and rename them.
+Inspired by <https://github.com/felixherrmann/swift-package-list>, but this package is more focused to my use case. It is recommended others use that package instead of this one.
 
 ## Source Stability
 
