@@ -39,7 +39,10 @@ let package = Package(
                 "SettingsAcknowledgments",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ],
-            path: "Sources/SettingsAcknowledgmentsGenerator"
+            path: "Sources/SettingsAcknowledgmentsGenerator",
+            resources: [
+                .copy("AcknowledgmentsSettings.bundle")
+            ]
         ),
     ]
 )
