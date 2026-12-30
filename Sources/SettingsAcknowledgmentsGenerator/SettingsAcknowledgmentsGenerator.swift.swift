@@ -2,6 +2,7 @@
 
 import ArgumentParser
 import Foundation
+import SettingsAcknowledgments
 
 @main
 struct SettingsAcknowledgmentsGenerator: AsyncParsableCommand {
@@ -16,16 +17,41 @@ struct SettingsAcknowledgmentsGenerator: AsyncParsableCommand {
 
     mutating func run() async throws {
         let fileService = DefaultFileService(customDerivedDataPath: derivedDataPath)
-        let derivedDataService = DefaultDerivedDataService(fileService: fileService)
-        let licenseService = DefaultLicenseService(fileService: fileService)
-        let acknowledgmentsService = DefaultAcknowledgmentsService(
-            derivedDataService: derivedDataService,
-            fileService: fileService,
-            licenseService: licenseService
+        let acknowledgments = try await getAcknowledgments(fileService: fileService)
+        let filesWritten = try await writeOutputs(
+            acknowledgments: acknowledgments,
+            fileService: fileService
         )
 
-        let acknowledgments = try await acknowledgmentsService.generateAcknowledgments(projectPath: projectPath)
-        #warning("TODO: Write the acknowledgments to file")
-        print(acknowledgments)
+        #warning("Report files written")
+    }
+
+    private func getAcknowledgments(fileService: any FileService) async throws -> [Acknowledgment] {
+        let acknowledgmentsService = DefaultAcknowledgmentsService(
+            derivedDataService: DefaultDerivedDataService(fileService: fileService),
+            fileService: fileService,
+            licenseService: DefaultLicenseService(fileService: fileService)
+        )
+
+        return try await acknowledgmentsService.generateAcknowledgments(projectPath: projectPath)
+    }
+
+    private func writeOutputs(
+        acknowledgments: [Acknowledgment],
+        fileService: any FileService
+    ) async throws -> [URL] {
+        let outputService = DefaultOutputService(fileService: fileService)
+        let settingsBundleURL = URL(filePath: settingsBundlePath)
+        async let settingsBundleFilesWritten = outputService.writeSettingsBundle(
+            for: acknowledgments,
+            at: settingsBundleURL
+        )
+
+        let jsonFileURL = settingsBundleURL.deletingLastPathComponent()
+            .appending(component: Acknowledgment.filename)
+            .appendingPathExtension(Acknowledgment.extensionName)
+        async let jsonFileWritten = outputService.writeJson(for: acknowledgments, at: jsonFileURL)
+
+        return try await settingsBundleFilesWritten + [jsonFileWritten]
     }
 }

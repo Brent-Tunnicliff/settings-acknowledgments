@@ -21,7 +21,7 @@ extension PackageResolved: Decodable {
 
         guard version == Self.version else {
             throw GeneratorError(
-                description: "Expect Package.resolved version \(Self.version), found \(version)."
+                description: "Expect Package.resolved version \(Self.version), found \(version)"
             )
         }
 

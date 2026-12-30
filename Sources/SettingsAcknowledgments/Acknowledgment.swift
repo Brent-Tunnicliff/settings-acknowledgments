@@ -3,6 +3,12 @@
 package import Foundation
 
 package struct Acknowledgment: Codable, Sendable {
+    /// The name of the file that contains a list of these types.
+    package static let filename = "acknowledgments"
+
+    /// The extension for the file that contains a list of these types.
+    package static let extensionName = "json"
+
     package let identity: String
     package let license: String?
     package let state: State

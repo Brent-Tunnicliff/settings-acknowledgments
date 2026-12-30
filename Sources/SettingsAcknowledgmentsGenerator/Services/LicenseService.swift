@@ -5,7 +5,7 @@ import RegexBuilder
 
 protocol LicenseService: Sendable {
     @concurrent
-    func resolveLicense(at url: URL) async throws -> String?
+    func resolveLicense(at url: URL) async throws(GeneratorError) -> String?
 }
 
 /// Resolves the license if it exists.
@@ -21,7 +21,7 @@ struct DefaultLicenseService: LicenseService {
     }
 
     @concurrent
-    func resolveLicense(at url: URL) async throws -> String? {
+    func resolveLicense(at url: URL) async throws(GeneratorError) -> String? {
         let contentsOfDirectory = try await fileService.contentsOfDirectory(
             at: url.resolvingSymlinksInPath(),
             includingPropertiesForKeys: [.isRegularFileKey],

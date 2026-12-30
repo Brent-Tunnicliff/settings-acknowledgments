@@ -5,7 +5,7 @@ import SettingsAcknowledgments
 
 protocol AcknowledgmentsService: Sendable {
     @concurrent
-    func generateAcknowledgments(projectPath: String) async throws -> [Acknowledgment]
+    func generateAcknowledgments(projectPath: String) async throws(GeneratorError) -> [Acknowledgment]
 }
 
 struct DefaultAcknowledgmentsService: AcknowledgmentsService {
@@ -25,30 +25,53 @@ struct DefaultAcknowledgmentsService: AcknowledgmentsService {
     }
 
     @concurrent
-    func generateAcknowledgments(projectPath: String) async throws -> [Acknowledgment] {
+    func generateAcknowledgments(projectPath: String) async throws(GeneratorError) -> [Acknowledgment] {
         let url = URL(filePath: projectPath)
         let packageResolvedLocation = try url.packageResolvedLocation
         async let buildDirectory = derivedDataService.buildDirectory(for: url)
         let data = try await fileService.contents(at: packageResolvedLocation)
-        let resolved = try Self.decoder.decode(PackageResolved.self, from: data)
-        return try await map(buildDirectory: buildDirectory, resolved: resolved)
+
+        let resolved: PackageResolved
+        do {
+            resolved = try Self.decoder.decode(PackageResolved.self, from: data)
+        } catch {
+            throw GeneratorError(
+                message: "Failed to decode '\(packageResolvedLocation.absoluteString)'",
+                cause: error
+            )
+        }
+
+        do {
+            return try await map(buildDirectory: buildDirectory, resolved: resolved)
+        } catch {
+            throw .unwrap(error)
+        }
     }
 
-    private func map(buildDirectory: URL, resolved: PackageResolved) async throws -> [Acknowledgment] {
-        try await withThrowingTaskGroup { group in
-            for pin in resolved.pins {
-                group.addTask {
-                    try await map(buildDirectory: buildDirectory, pin: pin)
+    private func map(
+        buildDirectory: URL,
+        resolved: PackageResolved
+    ) async throws(GeneratorError) -> [Acknowledgment] {
+        do {
+            return try await withThrowingTaskGroup { group in
+                for pin in resolved.pins {
+                    group.addTask {
+                        try await map(buildDirectory: buildDirectory, pin: pin)
+                    }
+                }
+
+                var results: [Acknowledgment] = []
+
+                for try await result in group {
+                    results.append(result)
+                }
+
+                return results.sorted {
+                    $0.identity < $1.identity
                 }
             }
-
-            var results: [Acknowledgment] = []
-
-            for try await result in group {
-                results.append(result)
-            }
-
-            return results
+        } catch {
+            throw .unwrap(error)
         }
     }
 
@@ -56,7 +79,7 @@ struct DefaultAcknowledgmentsService: AcknowledgmentsService {
     private func map(
         buildDirectory: URL,
         pin: PackageResolved.Pin
-    ) async throws -> Acknowledgment {
+    ) async throws(GeneratorError) -> Acknowledgment {
         Acknowledgment(
             identity: pin.identity,
             license: try await resolveLicense(
@@ -67,7 +90,7 @@ struct DefaultAcknowledgmentsService: AcknowledgmentsService {
         )
     }
 
-    private func resolveLicense(at url: URL?) async throws -> String? {
+    private func resolveLicense(at url: URL?) async throws(GeneratorError) -> String? {
         guard let url else {
             return nil
         }
@@ -144,7 +167,7 @@ extension PackageResolved.State {
 
 extension URL {
     fileprivate var packageResolvedLocation: URL {
-        get throws {
+        get throws(GeneratorError) {
             switch pathExtension {
             case "xcodeproj": packageResolvedLocationForXcodeProject
             case "xcworkspace": packageResolvedLocationForXcodeWorkspace
