@@ -8,6 +8,13 @@ import PackageDescription
 
 let package = Package(
     name: "settings-acknowledgments",
+    defaultLocalization: "en",
+    platforms: [
+        .iOS(.v16),
+        .macOS(.v13),
+        .tvOS(.v16),
+        .watchOS(.v9),
+    ],
     products: [
         .library(
             name: "SettingsAcknowledgments",
@@ -15,6 +22,7 @@ let package = Package(
         )
     ],
     dependencies: [
+        .package(url: "https://github.com/apple/swift-argument-parser", from: "1.8.0"),
         .package(url: "https://github.com/Brent-Tunnicliff/swift-format-plugin", from: "3.0.0"),
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.0.0"),
     ],
@@ -23,6 +31,15 @@ let package = Package(
         .testTarget(
             name: "SettingsAcknowledgmentsTests",
             dependencies: ["SettingsAcknowledgments"]
+        ),
+
+        .executableTarget(
+            name: "settings-acknowledgments-generator",
+            dependencies: [
+                "SettingsAcknowledgments",
+                .product(name: "ArgumentParser", package: "swift-argument-parser"),
+            ],
+            path: "Sources/SettingsAcknowledgmentsGenerator"
         ),
     ]
 )

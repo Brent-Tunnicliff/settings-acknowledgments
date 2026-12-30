@@ -8,6 +8,8 @@ Generates acknowledgments settings for multi-platform Apple projects.
 
 Inspired by <https://github.com/felixherrmann/swift-package-list>, but this package is more focused to my use case. It is recommended others use that package instead of this one.
 
+This package only parses Package.resolved v3 files (Swift 5.10+)
+
 ## Source Stability
 
 The versioning of this package follows [Semantic Versioning](https://semver.org/). Source breaking changes to public API require a new major version.
